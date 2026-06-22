@@ -1,5 +1,7 @@
 # Context Segmentation for SLM Agents
 
+This is the implementation of the solution proposed in the scientific paper: `Evaluating Context Segmentation in Locally
+Deployable SLMs for Cybersecurity CTF Tasks`
 ## Setup
 Ensure you have Python 3.12.3+ installed.
 
