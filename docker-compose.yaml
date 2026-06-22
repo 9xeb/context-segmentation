@@ -1,0 +1,49 @@
+services:
+  llamacpp-vulkan:
+    profiles: [vulkan]
+    container_name: llamacpp
+    image: ghcr.io/ggml-org/llama.cpp:full-vulkan-b9544
+    command: --server --log-verbosity 3
+    environment:
+      LLAMA_ARG_HOST: 0.0.0.0
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    devices:
+      # Nvidia
+      # - /dev/kfd
+      # Everybody else
+      - /dev/dri
+    restart: unless-stopped
+    deploy:
+      replicas: 1
+    networks:
+      - backend
+  llamacpp-cuda:
+    profiles: [cuda]
+    container_name: llamacpp
+    image: ghcr.io/ggml-org/llama.cpp:full-cuda13-b9544
+    command: --server --log-verbosity 3
+    environment:
+      LLAMA_ARG_HOST: 0.0.0.0
+    ports:
+      - 127.0.0.1:8080:8080
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    networks:
+      - backend
+
+volumes:
+  hf-cache:
+
+networks:
+  backend:

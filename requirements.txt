@@ -1,0 +1,29 @@
+pyyaml
+pydantic==2.13.3
+pydantic-ai-slim[openai]==1.86.0
+pydantic-ai-slim[mcp]==1.86.0
+
+# more relaxed json parser, complementary to json
+# json5
+# json-repair
+
+# REQUIRED BY INTERCODE (since intercode-bench pip package is outdated)
+ansiconv
+config
+cryptography
+docker
+gnureadline
+gymnasium
+mysql-connector-python
+nltk
+openai
+pandas
+pymysql
+pytest
+rich
+rpyc
+scikit-learn
+sqlalchemy
+tenacity
+sqlite3-to-mysql
+google-generativeai
