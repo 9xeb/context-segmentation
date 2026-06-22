@@ -41,7 +41,7 @@ class AgentBuilder:
 
     def run(self, prompt: str, strategy: str = "rigid"):
         """
-        Run AgentCompose with the currently stored configuration and requested strategy
+        Run a strategy with the currently stored configuration and requested strategy
 
         Args:
             prompt: prompt to send to the configuration
@@ -173,7 +173,7 @@ class AgentBuilder:
         """
         Explorer strategy.
         The philosophy behind this is: LLMs are much more capable than they look. Stop getting in their way. They just need believable tools.
-        Also, pre-planning is limited to predictable, always 
+        Also, pre-planning is limited to predictable scenarios like coding, not general-purpose agentic tasks.
 
         There are two actors in here: Explorer and Agent
         Explorer keeps track of high level strategic results and runs strategies by calling Agent as a tool.
@@ -183,9 +183,6 @@ class AgentBuilder:
         Agent is the only one with actual access to tools, and is incentivized to give up quickly if it meets a dead end.
         Explorer is a higher level agent, that can sustain complex problems because its context grows slowly.
         This process should be able to sustain long horizon problems.
-
-        In theory, Explorer histories could then be synthesized into an agent Skill or scopes DAG for future reuse without going through the whole GEPA process again from scratch.
-
         """
         self.async_token_usage = 0
         async def run_strategy(suggestion: str):
